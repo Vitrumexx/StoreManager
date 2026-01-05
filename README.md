@@ -1,2 +1,10 @@
 # StoreManager
 Store Manager Windows Application on CPP
+ADMIN ACCOUNT:
+login: admin
+password: 123321
+USER ACCOUNT:
+login: user
+password: 123123
+
+CHANGE PATHS TO ADMINBALANCE.TXT, USERBALANCE.TXT AND STORAGE.TXT BEFORE TESTING THE APPLICATION.
