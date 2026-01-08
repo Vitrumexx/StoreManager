@@ -1,4 +1,6 @@
 #pragma once
+#include "MyForm1.h"
+#include "StorageService.h"
 
 namespace Kursackv2 {
 	using namespace System;
@@ -111,12 +113,7 @@ namespace Kursackv2 {
 			this->label_balance_order->Click += gcnew System::EventHandler(this, &MyForm2::label1_Click);
 			// 
 			// label_money_order
-			// 
-			String^ balanceFilePath = "C:/Users/alale/Kursack v2/Kursack v2/AdminBalance.txt";
-			int currentBalance;
-			System::IO::StreamReader^ balanceReader = gcnew System::IO::StreamReader(balanceFilePath);
-			currentBalance = Convert::ToInt32(balanceReader->ReadLine());
-			balanceReader->Close();
+			//
 			this->label_money_order->AutoSize = true;
 			this->label_money_order->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 10.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
@@ -124,7 +121,7 @@ namespace Kursackv2 {
 			this->label_money_order->Name = L"label_money_order";
 			this->label_money_order->Size = System::Drawing::Size(39, 20);
 			this->label_money_order->TabIndex = 4;
-			this->label_money_order->Text = currentBalance.ToString();
+			this->label_money_order->Text = "0";
 			// 
 			// button1
 			// 
@@ -157,11 +154,17 @@ namespace Kursackv2 {
 
 		}
 #pragma endregion
+		String^ baseDir = Application::StartupPath;
+		String^ filePath = System::IO::Path::Combine(baseDir, "storage.txt");
+		String^ balanceFilePath = System::IO::Path::Combine(baseDir, "AdminBalance.txt");
+		System::Void MyForm2_Load(System::Object^ sender, System::EventArgs^ e)
+		{
+			int balance = StorageService::LoadBalance(balanceFilePath);
+			label_money_order->Text = balance.ToString();
+		}
 	private: System::Void domainUpDown1_SelectedItemChanged(System::Object^ sender, System::EventArgs^ e) {
 	}
 	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
-		String^ filePath = "C:/Users/alale/Kursack v2/Kursack v2/storage.txt";
-		String^ balanceFilePath = "C:/Users/alale/Kursack v2/Kursack v2/AdminBalance.txt";
 		String^ productName = "Doshirak";
 		int productPrice = 20;
 		DateTime expirationDate = DateTime::Now.AddDays(30);

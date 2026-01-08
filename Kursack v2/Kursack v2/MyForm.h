@@ -14,6 +14,12 @@ namespace Kursackv2 {
 	/// <summary>
 	/// Сводка для MyForm
 	/// </summary>
+	/// 
+	enum class Role
+	{
+		ADMIN,
+		USER
+	};
 	public ref class MyForm : public System::Windows::Forms::Form
 	{
 	public:
@@ -43,8 +49,8 @@ namespace Kursackv2 {
 	private: System::Windows::Forms::Label^ label_password;
 
 
-	private: System::Windows::Forms::TextBox^ textBox1;
-	private: System::Windows::Forms::TextBox^ textBox2;
+	private: System::Windows::Forms::TextBox^ textBox_login;
+	private: System::Windows::Forms::TextBox^ textBox_password;
 	private: System::Windows::Forms::Label^ label_result;
 
 
@@ -54,7 +60,7 @@ namespace Kursackv2 {
 		/// <summary>
 		/// Обязательная переменная конструктора.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
@@ -63,19 +69,22 @@ namespace Kursackv2 {
 		/// </summary>
 		void InitializeComponent(void)
 		{
+			// Инициализация виджетов
 			this->button_login = (gcnew System::Windows::Forms::Button());
+
 			this->label_login = (gcnew System::Windows::Forms::Label());
 			this->label_password = (gcnew System::Windows::Forms::Label());
-			this->textBox1 = (gcnew System::Windows::Forms::TextBox());
-			this->textBox2 = (gcnew System::Windows::Forms::TextBox());
 			this->label_result = (gcnew System::Windows::Forms::Label());
+
+			this->textBox_login = (gcnew System::Windows::Forms::TextBox());
+			this->textBox_password = (gcnew System::Windows::Forms::TextBox());
+
 			this->SuspendLayout();
 			// 
-			// button_login
+			// Кастомизация button_login
 			// 
 			this->button_login->BackColor = System::Drawing::SystemColors::ControlLight;
-			this->button_login->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 7.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(204)));
+			this->button_login->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 7.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
 			this->button_login->Location = System::Drawing::Point(194, 250);
 			this->button_login->Name = L"button_login";
 			this->button_login->Size = System::Drawing::Size(240, 80);
@@ -84,7 +93,7 @@ namespace Kursackv2 {
 			this->button_login->UseVisualStyleBackColor = false;
 			this->button_login->Click += gcnew System::EventHandler(this, &MyForm::button1_Click);
 			// 
-			// label_login
+			// Кастомизация label_login
 			// 
 			this->label_login->AutoSize = true;
 			this->label_login->Location = System::Drawing::Point(292, 50);
@@ -93,7 +102,7 @@ namespace Kursackv2 {
 			this->label_login->TabIndex = 1;
 			this->label_login->Text = L"Login";
 			// 
-			// label_password
+			// Кастомизация label_password
 			// 
 			this->label_password->AutoSize = true;
 			this->label_password->Location = System::Drawing::Point(282, 150);
@@ -102,21 +111,21 @@ namespace Kursackv2 {
 			this->label_password->TabIndex = 2;
 			this->label_password->Text = L"Password";
 			// 
-			// textBox1
+			// Кастомизация textBox пароля
 			// 
-			this->textBox1->Location = System::Drawing::Point(214, 175);
-			this->textBox1->Name = L"textBox1";
-			this->textBox1->Size = System::Drawing::Size(200, 22);
-			this->textBox1->TabIndex = 3;
+			this->textBox_login->Location = System::Drawing::Point(214, 175);
+			this->textBox_login->Name = L"textBox1";
+			this->textBox_login->Size = System::Drawing::Size(200, 22);
+			this->textBox_login->TabIndex = 3;
 			// 
-			// textBox2
+			// Кастомизация textBox логина
 			// 
-			this->textBox2->Location = System::Drawing::Point(214, 75);
-			this->textBox2->Name = L"textBox2";
-			this->textBox2->Size = System::Drawing::Size(200, 22);
-			this->textBox2->TabIndex = 4;
+			this->textBox_password->Location = System::Drawing::Point(214, 75);
+			this->textBox_password->Name = L"textBox2";
+			this->textBox_password->Size = System::Drawing::Size(200, 22);
+			this->textBox_password->TabIndex = 4;
 			// 
-			// label_result
+			// Кастомизация label_result
 			// 
 			this->label_result->AutoSize = true;
 			this->label_result->ForeColor = System::Drawing::Color::Red;
@@ -125,7 +134,7 @@ namespace Kursackv2 {
 			this->label_result->Size = System::Drawing::Size(0, 16);
 			this->label_result->TabIndex = 5;
 			// 
-			// MyForm
+			// Кастомизация окна
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
@@ -133,41 +142,50 @@ namespace Kursackv2 {
 			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Center;
 			this->ClientSize = System::Drawing::Size(628, 411);
 			this->Controls->Add(this->label_result);
-			this->Controls->Add(this->textBox2);
-			this->Controls->Add(this->textBox1);
+			this->Controls->Add(this->textBox_password);
+			this->Controls->Add(this->textBox_login);
 			this->Controls->Add(this->label_password);
 			this->Controls->Add(this->label_login);
 			this->Controls->Add(this->button_login);
-			this->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 7.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(204)));
+			this->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 7.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
 			this->Name = L"MyForm";
 			this->Text = L"InfoManager";
-			this->Load += gcnew System::EventHandler(this, &MyForm::MyForm_Load);
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
 		}
 #pragma endregion
-	private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
-		if (this->textBox2->Text == "admin" && this->textBox1->Text == "123321")
-		{
-			MyForm1^ admin_form = gcnew MyForm1();
-			admin_form->Show();
-			MyForm::Hide();
-		}
-		else if (this->textBox2->Text == "user" && this->textBox1->Text == "123123")
-		{
-			MyForm3^ user_form = gcnew MyForm3();
-			user_form->Show();
-			MyForm::Hide();
-		}
-		else
-		{
-			this->label_result->Text = "Invalid login or password";
-		}
-	}
+	private:
 
-private: System::Void MyForm_Load(System::Object^ sender, System::EventArgs^ e) {
-}
-};
+		Role GetRole(String^ login, String^ password)
+		{
+			if (login == "admin" && password == "123321")
+				return Role::ADMIN;
+
+			if (login == "user" && password == "123123")
+				return Role::USER;
+		}
+
+		System::Void button1_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			String^ login = this->textBox_login->Text;
+			String^ password = this->textBox_password->Text;
+			switch (GetRole(login, password))
+			{
+			case Role::ADMIN:
+				MyForm1 ^ admin_form = gcnew MyForm1();
+				admin_form->Show();
+				MyForm::Hide();
+				break;
+			case Role::USER:
+				MyForm3 ^ user_form = gcnew MyForm3();
+				user_form->Show();
+				MyForm::Hide();
+				break;
+			default:
+				this->label_result->Text = "Invalid login or password";
+				break;
+			}
+		}
+	};
 }

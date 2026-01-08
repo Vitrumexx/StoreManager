@@ -112,12 +112,14 @@ namespace Kursackv2 {
 		}
 #pragma endregion
 		String^ Details = "{0, -25}{1, -15}{2, -50}";
+		String^ baseDir = Application::StartupPath;
+		String^ filePath = System::IO::Path::Combine(baseDir, "UserBalance.txt");
 	private: 
+		
 		System::Void MyForm3_Load(System::Object^ sender, System::EventArgs^ e)
 	{
 
 		listBox1->Items->Add(String::Format(Details, "Name", "Price", "Date"));
-		String^ filePath = "C:/Users/alale/Kursack v2/Kursack v2/storage.txt";
 		try {
 			if (System::IO::File::Exists(filePath)) {
 				array<String^>^ lines = System::IO::File::ReadAllLines(filePath);
@@ -143,7 +145,6 @@ namespace Kursackv2 {
 
 		void LoadAdminBalance()
 		{
-			String^ filePath = "C:/Users/alale/Kursack v2/Kursack v2/AdminBalance.txt";
 			try
 			{
 				System::IO::StreamReader^ reader = gcnew System::IO::StreamReader(filePath);
@@ -159,7 +160,6 @@ namespace Kursackv2 {
 
 		void SaveAdminBalance()
 		{
-			String^ filePath = "C:/Users/alale/Kursack v2/Kursack v2/AdminBalance.txt";
 			try
 			{
 				System::IO::StreamWriter^ writer = gcnew System::IO::StreamWriter(filePath, false);
@@ -174,7 +174,7 @@ namespace Kursackv2 {
 
 		void LoadUserBalance()
 		{
-			String^ filePath = "C:/Users/alale/Kursack v2/Kursack v2/UserBalance.txt";
+			
 
 			try {
 				// Чтение баланса из файла
@@ -193,8 +193,6 @@ namespace Kursackv2 {
 
 		void SaveUserBalance()
 		{
-			String^ filePath = "C:/Users/alale/Kursack v2/Kursack v2/UserBalance.txt";
-
 			try {
 				// Запись баланса в файл
 				System::IO::StreamWriter^ writer = gcnew System::IO::StreamWriter(filePath, false);

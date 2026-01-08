@@ -1,9 +1,33 @@
 ﻿  MyForm.cpp
-C:\Users\alale\source\repos\Kursack v2\Kursack v2\MyForm3.h(64,83): warning C4305: аргумент: усечение из "double" в "float"
+  MyForm1.cpp
+C:\Users\alale\StoreManager\Kursack v2\Kursack v2\MyForm3.h(64,83): warning C4305: аргумент: усечение из "double" в "float"
   (компиляция исходного файла "MyForm.cpp")
   
-C:\Users\alale\source\repos\Kursack v2\Kursack v2\MyForm3.h(88,92): warning C4305: аргумент: усечение из "double" в "float"
+C:\Users\alale\StoreManager\Kursack v2\Kursack v2\MyForm3.h(88,92): warning C4305: аргумент: усечение из "double" в "float"
   (компиляция исходного файла "MyForm.cpp")
   
-  MyForm.obj : обнаружен модуль MSIL; для MSIL последовательная компоновка отключена; выполняется полная компоновка
-  Kursack v2.vcxproj -> C:\Users\alale\source\repos\Kursack v2\x64\Debug\Kursack v2.exe
+C:\Users\alale\StoreManager\Kursack v2\Kursack v2\MyForm.h(180,4): error C2360: пропуск инициализации "admin_form" из-за метки "case"
+  (компиляция исходного файла "MyForm.cpp")
+      C:\Users\alale\StoreManager\Kursack v2\Kursack v2\MyForm.h(176,15):
+       см. объявление "admin_form"
+  
+C:\Users\alale\StoreManager\Kursack v2\Kursack v2\MyForm.h(185,4): error C2361: пропуск инициализации "user_form" из-за метки "default"
+  (компиляция исходного файла "MyForm.cpp")
+      C:\Users\alale\StoreManager\Kursack v2\Kursack v2\MyForm.h(181,15):
+       см. объявление "user_form"
+  
+C:\Users\alale\StoreManager\Kursack v2\Kursack v2\MyForm.h(185,4): error C2361: пропуск инициализации "admin_form" из-за метки "default"
+  (компиляция исходного файла "MyForm.cpp")
+      C:\Users\alale\StoreManager\Kursack v2\Kursack v2\MyForm.h(176,15):
+       см. объявление "admin_form"
+  
+  MyForm2.cpp
+  MyForm3.cpp
+C:\Users\alale\StoreManager\Kursack v2\Kursack v2\MyForm3.h(64,83): warning C4305: аргумент: усечение из "double" в "float"
+  (компиляция исходного файла "MyForm3.cpp")
+  
+C:\Users\alale\StoreManager\Kursack v2\Kursack v2\MyForm3.h(88,92): warning C4305: аргумент: усечение из "double" в "float"
+  (компиляция исходного файла "MyForm3.cpp")
+  
+  .NETFramework,Version=v4.7.2.AssemblyAttributes.cpp
+  Создание кода...
