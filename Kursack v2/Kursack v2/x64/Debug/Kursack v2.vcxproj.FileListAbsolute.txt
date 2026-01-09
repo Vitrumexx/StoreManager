@@ -1,6 +1,0 @@
-C:\Users\alale\source\repos\Kursack v2\Kursack v2\x64\Debug\Kursack v2.vcxproj.AssemblyReference.cache
-C:\Users\alale\source\repos\Kursack v2\Kursack v2\x64\Debug\Kursackv2.MyForm.resources
-C:\Users\alale\source\repos\Kursack v2\Kursack v2\x64\Debug\Kursack v2.vcxproj.GenerateResource.cache
-C:\Users\alale\source\repos\Kursack v2\Kursack v2\x64\Debug\Kursackv2.MyForm1.resources
-C:\Users\alale\source\repos\Kursack v2\Kursack v2\x64\Debug\Kursackv2.MyForm2.resources
-C:\Users\alale\source\repos\Kursack v2\Kursack v2\x64\Debug\Kursackv2.MyForm3.resources

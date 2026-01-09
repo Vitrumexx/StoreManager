@@ -1,0 +1,12 @@
+﻿  MyForm.cpp
+C:\Users\alale\source\repos\StoreManager\StoreManager\MyForm3.h(71,83): warning C4305: аргумент: усечение из "double" в "float"
+  (компиляция исходного файла "MyForm.cpp")
+  
+C:\Users\alale\source\repos\StoreManager\StoreManager\MyForm3.h(86,92): warning C4305: аргумент: усечение из "double" в "float"
+  (компиляция исходного файла "MyForm.cpp")
+  
+  MyForm1.cpp
+  MyForm2.cpp
+  Создание кода...
+  MyForm.obj : обнаружен модуль MSIL; для MSIL последовательная компоновка отключена; выполняется полная компоновка
+  StoreManager.vcxproj -> C:\Users\alale\source\repos\StoreManager\x64\Release\StoreManager.exe
