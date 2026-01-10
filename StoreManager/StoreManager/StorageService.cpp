@@ -11,7 +11,7 @@ List<String^>^ StoreManager::StorageService::LoadStorage(String^ storagePath)
     if (!File::Exists(storagePath))
         return result;
 
-    auto lines = File::ReadAllLines(storagePath);
+    auto lines = File::ReadAllLines(storagePath);   // Берётся 3 строки в качестве одного товара из-за специфики записи товара в файл склада.
     for (int i = 0; i + 2 < lines->Length; i += 3)
     {
         result->Add(lines[i]);

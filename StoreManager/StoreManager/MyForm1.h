@@ -39,15 +39,13 @@ namespace StoreManager {
 		int adminBalance = 0;
 		AdminBalanceOperations^ adminOps = gcnew AdminBalanceOperations();
 
-		System::Windows::Forms::Button^ button_order;
-		System::Windows::Forms::DateTimePicker^ dateAndTime;
-		System::Windows::Forms::Label^ label_storage;
 		System::Windows::Forms::Button^ button_liquidate;
-		System::Windows::Forms::ListBox^ storageListBox;
+		System::Windows::Forms::Button^ button_order;
+		System::Windows::Forms::Label^ label_storage;
 		System::Windows::Forms::Label^ label_balance;
 		System::Windows::Forms::Label^ label_money;
-
-
+		System::Windows::Forms::DateTimePicker^ dateAndTime;
+		System::Windows::Forms::ListBox^ storageListBox;
 		/// <summary>
 		/// Обязательная переменная конструктора.
 		/// </summary>
@@ -167,12 +165,6 @@ namespace StoreManager {
 		String^ storagePath = System::IO::Path::Combine(baseDir, "storage.txt");
 	private:
 
-		System::Void order_Click(System::Object^ sender, System::EventArgs^ e)
-		{
-			MyForm2^ order_form = gcnew MyForm2();
-			order_form->Show();
-			this->Hide();
-		}
 		System::Void MyForm1_Load(System::Object^ sender, System::EventArgs^ e)
 		{
 			// Загрузка склада
@@ -183,9 +175,7 @@ namespace StoreManager {
 
 			for (int i = 0; i < items->Count; i += 3)
 			{
-				storageListBox->Items->Add(
-					String::Format(Details, items[i], items[i + 1], items[i + 2])
-				);
+				storageListBox->Items->Add(String::Format(Details, items[i], items[i + 1], items[i + 2]));
 			}
 
 			// Загрузка баланса администратора
@@ -194,6 +184,15 @@ namespace StoreManager {
 			// Отображажение баланса в лейбле
 			label_money->Text = adminBalance.ToString();
 		}
+
+		System::Void order_Click(System::Object^ sender, System::EventArgs^ e)
+		{
+			// Кнопка для открытия окна закупок
+			MyForm2^ order_form = gcnew MyForm2();
+			order_form->Show();
+			this->Hide();
+		}
+
 		System::Void button_liquidate_Click(System::Object^ sender, System::EventArgs^ e)
 		{
 			// Кнопка, отвечающая за ликвидацию просроченного товара (опирается на часы в виджете DateTimePicker)
@@ -218,7 +217,7 @@ namespace StoreManager {
 						{
 							continue;	// Если товар истекает в ближайшие 7 дней, пропускаем его
 						}
-						// Если товар не удалён, добавляем его в обновлённый список
+						// Если срок годности истекает больше чем через 7 дней, добавляем его в обновлённый список
 						updatedLines->Add(name);
 						updatedLines->Add(price);
 						updatedLines->Add(dateStr);

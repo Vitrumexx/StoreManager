@@ -27,9 +27,6 @@ namespace StoreManager {
 		MyForm(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: добавьте код конструктора
-			//
 		}
 
 	protected:
@@ -43,14 +40,15 @@ namespace StoreManager {
 				delete components;
 			}
 		}
-	private: System::Windows::Forms::Button^ button_login;
 	protected:
 	private: 
+		System::Windows::Forms::Button^ button_login;
 		System::Windows::Forms::Label^ label_login;
 		System::Windows::Forms::Label^ label_password;
+		System::Windows::Forms::Label^ label_result;
 		System::Windows::Forms::TextBox^ textBox_password;
 		System::Windows::Forms::TextBox^ textBox_login;
-		System::Windows::Forms::Label^ label_result;
+		
 		/// <summary>
 		/// Обязательная переменная конструктора.
 		/// </summary>

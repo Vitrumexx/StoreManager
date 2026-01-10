@@ -138,7 +138,7 @@ namespace StoreManager {
 			// Кнопка, отвечающая за покупку товара, выбранного в списке
 			if (storageListBox->SelectedIndex <= 0) // Индекс 0 — это строка заголовка
 			{
-				MessageBox::Show("Please select an item to buy!", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+				MessageBox::Show("Пожалуйста, выберите товар для покупки!", "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
 				return;
 			}
 
@@ -146,10 +146,11 @@ namespace StoreManager {
 			String^ selectedItem = storageListBox->SelectedItem->ToString();
 
 			// Разбиваем строку для получения цены
+			// Строка состоит из названия, цены и срока годности. Если чего-то из этого нет - товар невалидный и недоступен к покупке
 			array<String^>^ parts = selectedItem->Split(gcnew array<wchar_t>{' '}, StringSplitOptions::RemoveEmptyEntries);
 			if (parts->Length < 2)
 			{
-				MessageBox::Show("Invalid item format!", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+				MessageBox::Show("Неверный формат товара!", "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
 				return;
 			}
 
@@ -158,7 +159,7 @@ namespace StoreManager {
 			// Проверяем баланс пользователя
 			if (userBalance < itemPrice)
 			{
-				MessageBox::Show("Not enough balance!", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+				MessageBox::Show("Недостаточно денег на балансе!", "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
 				return;
 			}
 
@@ -184,7 +185,7 @@ namespace StoreManager {
 
 				for (int i = 0; i < lines->Length; i++)
 				{
-					// Пропускаем три строки, соответствующие выбранному элементу
+					// Пропускаем три строки, соответствующие выбранному элементу (учитывается формат записи товара в файле)
 					if (i >= selectedIndex * 3 && i < selectedIndex * 3 + 3)
 						continue;
 
@@ -192,11 +193,11 @@ namespace StoreManager {
 				}
 
 				System::IO::File::WriteAllLines(storagePath, updatedLines->ToArray());
-				MessageBox::Show("Purchase successful!", "Info", MessageBoxButtons::OK, MessageBoxIcon::Information);
+				MessageBox::Show("Покупка успешно совершена!", "Info", MessageBoxButtons::OK, MessageBoxIcon::Information);
 			}
 			catch (Exception^ ex)
 			{
-				MessageBox::Show("Error updating file: " + ex->Message, "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+				MessageBox::Show("Ошибка обновления файла: " + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			}
 		}
 	};

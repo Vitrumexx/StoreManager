@@ -20,9 +20,6 @@ namespace StoreManager {
 		MyForm2(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: добавьте код конструктора
-			//
 		}
 
 	protected:
@@ -41,19 +38,12 @@ namespace StoreManager {
 	private:
 		int adminBalance = 0;
 		AdminBalanceOperations^ adminOps = gcnew AdminBalanceOperations();
-
 		System::Windows::Forms::DomainUpDown^ domainUpDown1;
 		System::Windows::Forms::Button^ button_buy;
-	protected:
+		System::Windows::Forms::Button^ button_back;
 		System::Windows::Forms::Label^ label_price;
 		System::Windows::Forms::Label^ label_balance_order;
 		System::Windows::Forms::Label^ label_money_order;
-		System::Windows::Forms::Button^ button_back;
-
-
-
-
-	private:
 		/// <summary>
 		/// Обязательная переменная конструктора.
 		/// </summary>
@@ -183,8 +173,7 @@ namespace StoreManager {
 
 			if (productMultiplier <= 0)
 			{
-				MessageBox::Show("Please enter a positive number!", "Error",
-					MessageBoxButtons::OK, MessageBoxIcon::Warning);
+				MessageBox::Show("Пожалуйста, введите количество выше 0!", "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Warning);
 				return;
 			}
 
@@ -194,16 +183,14 @@ namespace StoreManager {
 			// Сверяем с adminBalance
 			if (adminBalance < totalCost)
 			{
-				MessageBox::Show("Not enough balance!", "Error",
-					MessageBoxButtons::OK, MessageBoxIcon::Warning);
+				MessageBox::Show("Недостаточно денег на балансе!", "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Warning);
 				return;
 			}
 
 			try
 			{
 				// Записываем товары
-				System::IO::StreamWriter^ file =
-					gcnew System::IO::StreamWriter(storagePath, true);
+				System::IO::StreamWriter^ file = gcnew System::IO::StreamWriter(storagePath, true);
 
 				for (int i = 0; i < productCount; i++)
 				{
@@ -222,16 +209,13 @@ namespace StoreManager {
 				// Обновляем label
 				label_money_order->Text = adminBalance.ToString();
 
-				MessageBox::Show("Purchase successful!", "Info",
-					MessageBoxButtons::OK, MessageBoxIcon::Information);
+				MessageBox::Show("Покупка успешно совершена!", "Info", MessageBoxButtons::OK, MessageBoxIcon::Information);
 			}
 			catch (Exception^ ex)
 			{
-				MessageBox::Show("Error while processing purchase: " + ex->Message,
-					"Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+				MessageBox::Show("Ошибка обработки покупки " + ex->Message, "Ошибка", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			}
 		}
-
 		System::Void exit_Click(System::Object^ sender, System::EventArgs^ e);
 	};
 }
